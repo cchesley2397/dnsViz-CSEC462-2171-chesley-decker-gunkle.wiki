@@ -1,0 +1,20 @@
+# DNS Map Wiki
+
+## Installation and Usage
+### Overview
+DNS Map provides a web visualization of DNS queries by frequency and geographic location.
+
+It consists of two independent components, the logreader and the visualizer. The logreader is a Python based query parser designed for operation on Linux DNS servers. The visualizer is a web application built on the Document Object Model, and can be accessed as a local file or made public with a webserver.
+
+### Logreader
+Logreader uses dnsconf.py for parameters, and main.py to parse DNS logs.
+The first line of dnsconf.py contains a field "QUERY_LOG_FILE", which is a string containing the file path for the desired DNS query log file.  
+The field "TARGET_DIR" indicates the path for saving formatted output files, which will be CSV files with the naming scheme "dnsViz#" where # is the number of the file, incremented every 100 queries.  The location resolution service, IP API, allows only 150 query resolutions per minute.  To remedy this, the logreader will parse only 100 queries a second, and generates a new, numbered file with each loop.
+
+### Visualizer
+index.html contains a section at the top of the main Javascript tag labeled "// config variables //".  This section contains three variables important for configuration.  "sourceFile" is the path to the input file for parsing and display, which must be a CSV file with columns formatted like so:
+Day,Month,Year,Timestamp,SourceIP#SourcePort,query,Record Type,+/-(recursion),flags,region,Region Name,Country,Country Code,Lat,Lon,DNSSEC Validation(pass/fail)
+The visualizer accepts input CSVs from any source, as long as they are properly formatted.  See /input/ExampleInput.csv for a functional example.
+The visualizer can be run locally by opening index.html with any browser, or set up as a public webpage by placing the contents of /visualizer/src/ into your webserver's content directory (often /var/www/html for Apache). 
+
+
