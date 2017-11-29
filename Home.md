@@ -9,7 +9,11 @@ It consists of two independent components, the logreader and the visualizer. The
 ### Logreader
 Logreader uses dnsconf.py for parameters, and main.py to parse DNS logs.
 The first line of dnsconf.py contains a field "QUERY_LOG_FILE", which is a string containing the file path for the desired DNS query log file.  
-The field "TARGET_DIR" indicates the path for saving formatted output files, which will be CSV files with the naming scheme "dnsViz#" where # is the number of the file, incremented every 100 queries.  The location resolution service, IP API, allows only 150 query resolutions per minute.  To remedy this, the logreader will parse only 100 queries a second, and generates a new, numbered file with each loop.
+The field "TARGET_DIR" indicates the path for saving formatted output files, which will be CSV files with the naming scheme "dnsViz#" where # is the number of the file, incremented every 100 queries.
+The field "QUERY_LOG_FILE" indicates the file for logreader to read in and parse into a CSV. *THIS FILE WILL BE TRUNCATED TO SAVE SPACE*
+The location resolution service, IP API, allows only 150 query resolutions per minute.  To remedy this, the logreader will parse only 100 queries a second, and generates a new, numbered file with each loop.
+
+It is not recommended to change the LOG_REGEX in dns_conf, but it will be necessary if the log format for bind changes. If that expression is changed, ensure that the fields MONTH_NUM, IP_NUM, REQ_NAME, FLAGS, REGEX_LEN are correct for the new regex and reflect the new categories.
 
 ### Visualizer
 index.html contains a section at the top of the main Javascript tag labeled "// config variables //".  This section contains three variables important for configuration.  "sourceFile" is the path to the input file for parsing and display, which must be a CSV file with columns formatted like so:
