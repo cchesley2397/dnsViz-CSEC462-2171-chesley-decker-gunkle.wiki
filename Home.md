@@ -19,6 +19,13 @@ It is not recommended to change the LOG_REGEX in dns_conf, but it will be necess
 index.html contains a section at the top of the main Javascript tag labeled "// config variables //".  This section contains three variables important for configuration.  "sourceFile" is the path to the input file for parsing and display, which must be a CSV file with columns formatted like so:
 Day,Month,Year,Timestamp,SourceIP#SourcePort,query,Record Type,+/-(recursion),flags,region,Region Name,Country,Country Code,Lat,Lon,DNSSEC Validation(pass/fail)
 The visualizer accepts input CSVs from any source, as long as they are properly formatted.  See /input/ExampleInput.csv for a functional example.
-The visualizer can be run locally by opening index.html with any browser, or set up as a public webpage by placing the contents of /visualizer/src/ into your webserver's content directory (often /var/www/html for Apache). 
+Unless local file access is enabled on your browser, the input file must be located on a webserver for visualization.  If running locally, you can easily start a local server using these options:
+#### Windows
+Install http-server using node.js packet manager
+`npm install -g http-server'
+Navigate to the visualizer src directory and run `http-server`
+#### Linux
+Run `python3 -m http.server' and load the page on **http://localhost:8000**.
+These instructions also work for Windows if Python is installed.
 
 
