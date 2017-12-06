@@ -21,11 +21,19 @@ Day,Month,Year,Timestamp,SourceIP#SourcePort,query,Record Type,+/-(recursion),fl
 The visualizer accepts input CSVs from any source, as long as they are properly formatted.  See /input/ExampleInput.csv for a functional example.
 Unless local file access is enabled on your browser, the input file must be located on a webserver for visualization.  If running locally, you can easily start a local server using these options:
 #### Windows
-Install http-server using node.js packet manager
-`npm install -g http-server'
-Navigate to the visualizer src directory and run `http-server`
+Requirements: Node.js, Node Package Manager
+To install the http server, use the command `npm install http-server`.
+
+Navigate to the **visualizer** directory on your device, and run `http-server --cors` to start the server.
+
+This command will output the IP addresses and port numbers used to access the server.  
+The `--cors` flag is necessary to allow local file access for Javascript.
+
+The **sourceFile** field in /src/index.html should be `http://localhost:port/[input directory]` with the default configuration.
+
 #### Linux
+Requirements: Python
 Run `python3 -m http.server' and load the page on **http://localhost:8000**.
-These instructions also work for Windows if Python is installed.
+These instructions should also work for Windows if Python is installed.
 
 
